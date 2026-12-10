@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes the first entry n = 1 and excludes the zero index from the obligation.",
+      "clause": "positive-domain",
+      "conclusion": "Each index admitted by the positive-index hypothesis is subject to the entire two-way characterization.",
+      "definitions": "The first component of the OEIS offset is 1, which fixes the least index of the sequence.",
+      "dependencies": "The bound uses the ordinary order on Nat and follows the first component of OFFSET in the OEIS entry.",
+      "hypotheses": "The Lean antecedent 1 ≤ n is precisely the positive-index condition in the frozen manuscript.",
+      "nonvacuity": "The published data begin with a(1) = a(2) = 1, so admissible indices and unit values both occur.",
+      "quantifiers": "The binder ranges over every natural index n, with the lower bound applied before the equivalence.",
+      "scope_and_credit": "This is the index range of Peter Kagey’s A334595 and of the fourth COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the representation consists of the single bit one and the triangle has a single row.",
+      "clause": "unpadded-top-row",
+      "conclusion": "The input to the triangle is the entire highest-to-lowest bit list, with its natural width.",
+      "definitions": "Nat.bits lists bits least-significant-first, so its reversal gives the unpadded most-significant-first row.",
+      "dependencies": "The definition uses the Mathlib natural bit-list convention and List.reverse, which preserves the width.",
+      "hypotheses": "Positivity guarantees a nonempty bit expansion with leading bit one.",
+      "nonvacuity": "The original example gives 10011 at n = 19, displaying an ordered input of width five.",
+      "quantifiers": "Each admissible index n has a single natural-number bit expansion that defines its top row.",
+      "scope_and_credit": "The OEIS name gives the binary expansion as the top row and the published example fixes its orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list and singleton have empty difference lists. The singleton bit is read at the apex.",
+      "clause": "adjacent-xor",
+      "conclusion": "An input row of positive length loses one entry under each step, so the edge reads through the singleton.",
+      "definitions": "Boolean ^^ is XOR. The recursion emits the first pair and advances by one position, retaining the overlapping second bit.",
+      "dependencies": "The target uses Lean list recursion and Boolean XOR, and leftEdge uses differences to obtain its next row.",
+      "hypotheses": "A row must contain two or more entries to generate any adjacent XOR value.",
+      "nonvacuity": "Source rows 10011 and 1010 give a concrete instance with both equal and unequal adjacent pairs.",
+      "quantifiers": "For each nonsingleton row the recursion processes every adjacent pair in its given order.",
+      "scope_and_credit": "The recurrence agrees with the inverted XOR-triangle definition in the first COMMENTS entry of A334595.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an initial singleton the edge has one bit. The headD default is unused in a valid positive-index triangle.",
+      "clause": "right-edge",
+      "conclusion": "The row-length recursion collects the full top-right-to-apex edge and retains edge entries equal to zero.",
+      "definitions": "Reversal commutes with adjacent XOR because XOR is symmetric. The head of each reversed row is the original rightmost bit.",
+      "dependencies": "The construction uses List.reverse, row.length and leftEdge, whose recursive step uses differences.",
+      "hypotheses": "The top row is nonempty for n ≥ 1. Reading for its length encounters nonempty rows at every read step.",
+      "nonvacuity": "The original right edge 10100 includes zero bits and checks orientation and retained width.",
+      "quantifiers": "The edge collection takes one bit per row, from the top row through the singleton apex.",
+      "scope_and_credit": "The right-edge convention comes from A334595 NAME and EXAMPLE, which specifies the upper-right corner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge bit equal to zero is retained before decoding and contributes zero at its own binary place.",
+      "clause": "binary-value",
+      "conclusion": "The composed function a decodes the right edge. The original sample word 10100 in base two denotes sixteen plus four.",
+      "definitions": "Nat.ofDigits consumes least-significant digits first, so the edge is reversed before conversion and base-two evaluation.",
+      "dependencies": "The decoder uses Nat.ofDigits at base 2 and Bool.toNat to represent the Boolean digits.",
+      "hypotheses": "The input to decode is the collected edge in most-significant-first order.",
+      "nonvacuity": "The source example a(19) = 20 checks orientation and binary weights at an index with a nonunit value.",
+      "quantifiers": "The decoder defines the natural value of the retained edge for each admissible index.",
+      "scope_and_credit": "The calculation at n = 19 agrees with the A334595 example, which specifies how to interpret the edge word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero gives n = 1, which lies in the domain and has unit value.",
+      "clause": "unit-value-equivalence",
+      "conclusion": "An edge value of one implies a power-of-two representation of n. Each such representation implies edge value one.",
+      "definitions": "A power of two means two raised to a natural exponent. Unit value is equality of the decoded edge with one.",
+      "dependencies": "The target uses natural exponentiation and its own definition of a, without assuming properties of the triangle.",
+      "hypotheses": "The index bound is 1 ≤ n, and both directions use the same sequence definition.",
+      "nonvacuity": "The sequence begins with a(1) = 1 and a(3) = 2 occurs, with 1 a power of two and 3 outside that class.",
+      "quantifiers": "The existential exponent k ranges over Nat within the equivalence for each universally quantified positive index n.",
+      "scope_and_credit": "The fourth COMMENTS conjecture is attributed to Peter Kagey. Wang’s later comment credits Wang and Dong, and the fixed TrureTuring declaration proves the same equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "117fca162d0ab5fae11aff463a2b8c243cc60a37cd3c328c939aea190f676a23",
+  "repository": "lean4human/L4H-20261210-141030-ECA8-KageyA334595XorTriangleUnitValues",
+  "reviewer_operation": "site-review-rKS77mWXk8XU9kYJdS4pxubUL8IzBct-VxWCRUsZjyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fourth COMMENTS entry asks for both directions at every positive index of OEIS A334595. The frozen README gives the source-row, adjacent-XOR, full edge and decoding conventions, the offset and binary example, and the exponent-zero boundary. Exact README and Target fragments cover these obligations. Record positions and rotational fixed points have separate COMMENTS entries.",
+  "source_digest": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70",
+  "target_id": "proposition"
+}

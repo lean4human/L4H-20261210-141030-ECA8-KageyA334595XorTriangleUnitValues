@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every $n\\ge 1$,",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : Nat, 1 ≤ n → (KageyA334595.a n = 1 ↔ ∃ k : Nat, n = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take its binary expansion without leading zeros, ordered from the most significant bit to the least significant bit, as the top row of an inverted triangle.",
+      "id": "unpadded-top-row",
+      "lean_fragment": "def KageyA334595.sourceRow (n : Nat) : List Bool := n.bits.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form each successive row by taking the XOR of each adjacent pair in the preceding row. Continue until a single bit remains.",
+      "id": "adjacent-xor",
+      "lean_fragment": "def KageyA334595.differences : List Bool → List Bool\n  | [] => []\n  | [_] => []\n  | b :: c :: xs => (b ^^ c) :: KageyA334595.differences (c :: xs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the rightmost bit of every row from the upper-right corner down to the apex, retaining every bit,",
+      "id": "right-edge",
+      "lean_fragment": "def KageyA334595.rightEdge (row : List Bool) : List Bool := KageyA334595.leftEdge row.length row.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first bit in the right-edge word is the most significant bit. For example, $n=19$ has top row $10011_2$ and right-edge word $10100_2$, so $a(19)=20$.",
+      "id": "binary-value",
+      "lean_fragment": "def KageyA334595.decode (row : List Bool) : Nat := Nat.ofDigits 2 (row.reverse.map Bool.toNat)\n\ndef KageyA334595.a (n : Nat) : Nat := KageyA334595.decode (KageyA334595.rightEdge (KageyA334595.sourceRow n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=1\\iff \\exists k\\in\\mathbb{N},\\quad n=2^k,$$\nwhere $\\mathbb{N}$ includes zero.",
+      "id": "unit-value-equivalence",
+      "lean_fragment": "(KageyA334595.a n = 1 ↔ ∃ k : Nat, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
+  "reading": {
+    "en": {
+      "contribution": "Lean defines the row step, edge reading and base-two decoding, then records the full characterization at every positive index.",
+      "credit": "Peter Kagey’s OEIS A334595 states the conjecture. An OEIS comment by Qichao Wang dated 11 November 2026 credits Wang and Daoyu Dong with a written proof. TrureTuring supplies a Lean theorem for the same equivalence.",
+      "motivation": "An XOR triangle sends the unpadded binary expansion of a positive integer to a right-edge word. The conjecture asks which inputs give edge value one.",
+      "statement": "For each positive integer $n$, take its binary expansion without leading zeros, ordered from the most significant bit to the least significant bit, as the top row of an inverted triangle. Form each successive row by taking the XOR of each adjacent pair in the preceding row. Continue until a single bit remains. Read the rightmost bit of every row from the upper-right corner down to the apex, retaining every bit, and interpret this word as a binary integer $a(n)$ (OEIS A334595).\n\nProve that for every $n\\ge 1$,\n$$a(n)=1\\iff \\exists k\\in\\mathbb{N},\\quad n=2^k,$$\nwhere $\\mathbb{N}$ includes zero.",
+      "title": "Kagey’s OEIS A334595 conjecture on unit values of the XOR-triangle boundary"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义逐行异或、右边界读取和二进制解码，并在所有正整数下标上陈述完整的双向刻画。",
+      "credit": "Peter Kagey 的 OEIS 条目 A334595 陈述这一猜想。Qichao Wang 在 2026 年 11 月 11 日的评注中记载他与 Daoyu Dong 给出了书面证明。TrureTuring 的固定声明形式化证明了同一等价命题。",
+      "motivation": "正整数的无前导零二进制展开生成一个异或三角形，并确定其右边界位串。这个猜想问哪些输入的右边界二进制值恰好为一。",
+      "statement": "对每个正整数 $n$，将其无前导零的二进制展开按从最高位到最低位的顺序作为倒三角形的第一行。此后每一行由上一行相邻两位逐对异或得到，直至只剩一位。从右上角到下方尖顶依次读取每一行的最右位，保留所有位，并将所得位串解释为二进制整数 $a(n)$（OEIS A334595）。\n\n证明对于每个 $n\\ge 1$，\n$$a(n)=1\\iff \\exists k\\in\\mathbb{N},\\quad n=2^k,$$\n其中 $\\mathbb{N}$ 包含零。",
+      "title": "Kagey 的 OEIS A334595 猜想：异或三角形右边界取值为一的情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141030-ECA8-KageyA334595XorTriangleUnitValues",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the triangle has one bit, and k = 0 gives the associated power of two. The premise restricts the proposition to indices starting at 1.",
+    "correspondence": {
+      "conclusion": "The value a(n) equals one precisely when there exists a natural k such that n equals 2 raised to k.",
+      "correspondence": "The Lean functions reproduce the OEIS sequence convention and sample at index 19. The biconditional carries both directions of the original conjecture.",
+      "definitions": "Lean expands n without padding, forms XORs of adjacent bits, reads every rightmost bit from the top to the apex and decodes in base two with the first bit most significant.",
+      "hypotheses": "The universal range is the natural indices beginning at 1, as specified by the OEIS offset and the frozen manuscript.",
+      "reviewer": "site-review-rKS77mWXk8XU9kYJdS4pxubUL8IzBct-VxWCRUsZjyE",
+      "scope": "This target addresses the fourth COMMENTS entry. The record-position conjecture and rotational fixed-point assertion occur in separate comments.",
+      "source_statement": "OEIS A334595 revision 18, COMMENTS fourth comment, states that a(n) equals one if and only if n is a power of two. OFFSET, NAME, the first comment and EXAMPLE fix the sequence convention."
+    },
+    "dependencies": "The target uses Mathlib natural bit lists and digit decoding, Lean list recursion and Boolean XOR. The fixed proof reference enters the solution.",
+    "domains": "The index and exponent are natural numbers. The index is positive and the exponent may be zero. The edge is a Boolean list before decoding.",
+    "nonvacuity": "The first three listed values include a(1) = 1 and a(3) = 2. These belong to the index domain and exhibit a unit and a nonunit value.",
+    "preparer": "site-publication-51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
+    "reviewer": "site-review-rKS77mWXk8XU9kYJdS4pxubUL8IzBct-VxWCRUsZjyE",
+    "source_sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70",
+    "target_digest": "ecfbfcbda0c66b365f32ed3468d6f3bfe9d77f01759480d08ee2f86462abc840"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A334595, revision 18, COMMENTS, fourth comment: “Conjecture: a(n) = 1 if and only if n is a power of two.” OFFSET, the first comment and EXAMPLE specify the index range and the triangle convention.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey posed the value-one characterization in OEIS A334595. The statement is recorded as the fourth comment in revision 18. Qichao Wang’s comment dated November 11, 2026 credits Qichao Wang and Daoyu Dong with proofs of both OEIS conjectures in Records and Unit Values of an XOR-Triangle Boundary (2026). The TrureTuring fixed declaration D5.S3.Combinatorics.XorTriangle.ValueOne.result formally proves the complete positive-index equivalence.",
+    "revision": "51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
+    "sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70"
+  },
+  "source_digest": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70",
+  "sources": {
+    "README.md": {
+      "sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Bits\nimport Mathlib.Data.Nat.Digits.Lemmas\n\ndef KageyA334595.differences : List Bool → List Bool\n  | [] => []\n  | [_] => []\n  | b :: c :: xs => (b ^^ c) :: KageyA334595.differences (c :: xs)\n\ndef KageyA334595.leftEdge : Nat → List Bool → List Bool\n  | 0, _ => []\n  | k + 1, xs => xs.headD false :: KageyA334595.leftEdge k (KageyA334595.differences xs)\n\ndef KageyA334595.sourceRow (n : Nat) : List Bool := n.bits.reverse\n\ndef KageyA334595.rightEdge (row : List Bool) : List Bool := KageyA334595.leftEdge row.length row.reverse\n\ndef KageyA334595.decode (row : List Bool) : Nat := Nat.ofDigits 2 (row.reverse.map Bool.toNat)\n\ndef KageyA334595.a (n : Nat) : Nat := KageyA334595.decode (KageyA334595.rightEdge (KageyA334595.sourceRow n))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 1 ≤ n → (KageyA334595.a n = 1 ↔ ∃ k : Nat, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "ecfbfcbda0c66b365f32ed3468d6f3bfe9d77f01759480d08ee2f86462abc840"
+  },
+  "target_id": "proposition"
+}

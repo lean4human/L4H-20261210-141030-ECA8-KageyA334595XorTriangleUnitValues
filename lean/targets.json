@@ -24,6 +24,30 @@
           "value": "该猜想刻画哪些正整数的异或三角形右边界二进制值恰好等于一，并体现异或三角形的可逆结构。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the triangle has one bit, and k = 0 gives the associated power of two. The premise restricts the proposition to indices starting at 1.",
+        "correspondence": {
+          "conclusion": "The value a(n) equals one precisely when there exists a natural k such that n equals 2 raised to k.",
+          "correspondence": "The Lean functions reproduce the OEIS sequence convention and sample at index 19. The biconditional carries both directions of the original conjecture.",
+          "definitions": "Lean expands n without padding, forms XORs of adjacent bits, reads every rightmost bit from the top to the apex and decodes in base two with the first bit most significant.",
+          "hypotheses": "The universal range is the natural indices beginning at 1, as specified by the OEIS offset and the frozen manuscript.",
+          "reviewer": "site-review-rKS77mWXk8XU9kYJdS4pxubUL8IzBct-VxWCRUsZjyE",
+          "scope": "This target addresses the fourth COMMENTS entry. The record-position conjecture and rotational fixed-point assertion occur in separate comments.",
+          "source_statement": "OEIS A334595 revision 18, COMMENTS fourth comment, states that a(n) equals one if and only if n is a power of two. OFFSET, NAME, the first comment and EXAMPLE fix the sequence convention."
+        },
+        "dependencies": "The target uses Mathlib natural bit lists and digit decoding, Lean list recursion and Boolean XOR. The fixed proof reference enters the solution.",
+        "domains": "The index and exponent are natural numbers. The index is positive and the exponent may be zero. The edge is a Boolean list before decoding.",
+        "evidence": {
+          "audit_sha256": "7f345c334b1cf604aeb634cd032b973db0fb4844cf00549f96ca9679ff7e0393",
+          "owner_pull_request": 1,
+          "proposal_sha256": "117fca162d0ab5fae11aff463a2b8c243cc60a37cd3c328c939aea190f676a23"
+        },
+        "nonvacuity": "The first three listed values include a(1) = 1 and a(3) = 2. These belong to the index domain and exhibit a unit and a nonunit value.",
+        "preparer": "site-publication-51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
+        "reviewer": "site-review-rKS77mWXk8XU9kYJdS4pxubUL8IzBct-VxWCRUsZjyE",
+        "source_sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70",
+        "target_digest": "ecfbfcbda0c66b365f32ed3468d6f3bfe9d77f01759480d08ee2f86462abc840"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
         "sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecfbfcbda0c66b365f32ed3468d6f3bfe9d77f01759480d08ee2f86462abc840"
     }
   }

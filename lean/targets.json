@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141030-ECA8-KageyA334595XorTriangleUnitValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, take its binary expansion without leading zeros, ordered from the most significant bit to the least significant bit, as the top row of an inverted triangle. Form each successive row by taking the XOR of each adjacent pair in the preceding row. Continue until a single bit remains. Read the rightmost bit of every row from the upper-right corner down to the apex, retaining every bit, and interpret this word as a binary integer $a(n)$ (OEIS A334595).\n\nProve that for every $n\\ge 1$,\n$$a(n)=1\\iff \\exists k\\in\\mathbb{N},\\quad n=2^k,$$\nwhere $\\mathbb{N}$ includes zero.",
+          "title": "Kagey’s OEIS A334595 conjecture on unit values of the XOR-triangle boundary",
+          "value": "This conjecture characterizes exactly which positive integer inputs yield the right-edge binary value one, using the reversible structure of the XOR triangle."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，将其无前导零的二进制展开按从最高位到最低位的顺序作为倒三角形的第一行。此后每一行由上一行相邻两位逐对异或得到，直至只剩一位。从右上角到下方尖顶依次读取每一行的最右位，保留所有位，并将所得位串解释为二进制整数 $a(n)$（OEIS A334595）。\n\n证明对于每个 $n\\ge 1$，\n$$a(n)=1\\iff \\exists k\\in\\mathbb{N},\\quad n=2^k,$$\n其中 $\\mathbb{N}$ 包含零。",
+          "title": "Kagey 的 OEIS A334595 猜想：异或三角形右边界取值为一的情形",
+          "value": "该猜想刻画哪些正整数的异或三角形右边界二进制值恰好等于一，并体现异或三角形的可逆结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "OEIS A334595, revision 18, COMMENTS, fourth comment: “Conjecture: a(n) = 1 if and only if n is a power of two.” OFFSET, the first comment and EXAMPLE specify the index range and the triangle convention.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed the value-one characterization in OEIS A334595. The statement is recorded as the fourth comment in revision 18. Qichao Wang’s comment dated November 11, 2026 credits Qichao Wang and Daoyu Dong with proofs of both OEIS conjectures in Records and Unit Values of an XOR-Triangle Boundary (2026). The TrureTuring fixed declaration D5.S3.Combinatorics.XorTriangle.ValueOne.result formally proves the complete positive-index equivalence.",
+        "revision": "51bac004f768a2eed6b9c6dbfbcd7d523909d1a0",
+        "sha256": "d06cdf80d82ee5c12b6773c90bf1004816d6a90305d5b8afed7de22214b98a70"
+      },
+      "state": "preparing",
+      "target_digest": "ecfbfcbda0c66b365f32ed3468d6f3bfe9d77f01759480d08ee2f86462abc840"
+    }
+  }
 }
